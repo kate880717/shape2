@@ -172,7 +172,7 @@
     }
 
     h1 {
-      font-size: 48px;
+      font-size: 56px;
       color: var(--primary-color);
       text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
       margin-bottom: 20px;
@@ -180,7 +180,7 @@
     }
 
     h2 {
-      font-size: 32px;
+      font-size: 40px;
       color: #333;
       margin: 0 0 20px 0;
       text-align: center;
@@ -189,7 +189,7 @@
     }
 
     .subtitle {
-      font-size: 24px;
+      font-size: 30px;
       color: #666;
       margin-bottom: 40px;
     }
@@ -197,7 +197,7 @@
     /* Components */
     .btn {
       padding: 15px 40px;
-      font-size: 28px;
+      font-size: 32px;
       border: none;
       border-radius: 50px;
       background: var(--secondary-color);
@@ -252,7 +252,7 @@
       background: white;
       border-radius: 15px;
       padding: 20px;
-      font-size: 24px;
+      font-size: 28px;
       color: #555;
       text-align: left;
       border: 2px dashed #ccc;
@@ -279,7 +279,7 @@
       border: none;
       background: var(--primary-color);
       color: white;
-      font-size: 24px;
+      font-size: 28px;
       font-weight: bold;
       cursor: pointer;
       box-shadow: 0 10px 20px rgba(255, 107, 107, 0.4);
@@ -314,7 +314,7 @@
 
     /* Start Screen Elements */
     #student-select {
-      font-size: 24px;
+      font-size: 28px;
       padding: 10px 20px;
       border-radius: 10px;
       border: 2px solid #ccc;
@@ -335,12 +335,13 @@
       width: 220px;
       background: var(--glass-bg);
       border-radius: 20px;
-      padding: 15px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 2px;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
+      overflow-y: auto;
     }
 
     .canvas-area {
@@ -353,14 +354,27 @@
       border: 2px solid var(--secondary-color);
     }
 
-    .shape-item {
+    .shape-btn {
       position: relative;
-      cursor: grab;
+      cursor: pointer;
       flex-shrink: 0;
+      padding: 10px;
+      border-radius: 15px;
+      border: 3px solid transparent;
+      transition: all 0.2s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .shape-item:active {
-      cursor: grabbing;
+    .shape-btn.active, .tool-btn.active {
+      background: #e0f7fa;
+      border-color: var(--secondary-color);
+    }
+
+    .tool-btn {
+      border: 3px solid transparent;
+      border-radius: 15px;
     }
 
     /* Shapes */
@@ -419,6 +433,35 @@
     }
 
     .clone-item.selected .rotate-handle {
+      display: block;
+    }
+
+    .resize-handle {
+      position: absolute;
+      bottom: -15px;
+      right: -15px;
+      width: 30px;
+      height: 30px;
+      background: #fff;
+      border: 3px solid var(--accent-color);
+      border-radius: 50%;
+      cursor: nwse-resize;
+      display: none;
+      z-index: 102;
+    }
+
+    .resize-handle::after {
+      content: '⤡';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 16px;
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    .clone-item.selected .resize-handle {
       display: block;
     }
 
@@ -673,22 +716,22 @@
         <div class="concept-card"
           style="flex:1; min-width: 200px; background:white; padding:30px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.05); text-align:center;">
           <div class="shape-circle" style="margin:0 auto 20px auto;"></div>
-          <h3 style="color:var(--primary-color); font-size:32px;">원 (〇)</h3>
-          <p style="font-size:20px; color:#555; word-break:keep-all;">〇와 같은 모양을 <b>'원'</b>이라고 해요.<br>곧은 선(변)과 뾰족한
+          <h3 style="color:var(--primary-color); font-size:40px;">원 (〇)</h3>
+          <p style="font-size:26px; color:#555; word-break:keep-all;">〇와 같은 모양을 <b>'원'</b>이라고 해요.<br>곧은 선(변)과 뾰족한
             곳(꼭짓점)이 하나도 없어!</p>
         </div>
         <div class="concept-card"
           style="flex:1; min-width: 200px; background:white; padding:30px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.05); text-align:center;">
           <div class="shape-square" style="margin:0 auto 20px auto;"></div>
-          <h3 style="color:#0984e3; font-size:32px;">사각형 (□)</h3>
-          <p style="font-size:20px; color:#555; word-break:keep-all;">□와 같은 모양을 <b>'사각형'</b>이라고 해요.<br>곧은 선(변)이 4개
+          <h3 style="color:#0984e3; font-size:40px;">사각형 (□)</h3>
+          <p style="font-size:26px; color:#555; word-break:keep-all;">□와 같은 모양을 <b>'사각형'</b>이라고 해요.<br>곧은 선(변)이 4개
             있고,<br>뾰족한 곳(꼭짓점)도 4개 있어!</p>
         </div>
         <div class="concept-card"
           style="flex:1; min-width: 200px; background:white; padding:30px; border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.05); text-align:center;">
           <div class="shape-triangle" style="margin:0 auto 20px auto;"></div>
-          <h3 style="color:#d63031; font-size:32px;">삼각형 (△)</h3>
-          <p style="font-size:20px; color:#555; word-break:keep-all;">△와 같은 모양을 <b>'삼각형'</b>이라고 해요.<br>곧은 선(변)이 3개
+          <h3 style="color:#d63031; font-size:40px;">삼각형 (△)</h3>
+          <p style="font-size:26px; color:#555; word-break:keep-all;">△와 같은 모양을 <b>'삼각형'</b>이라고 해요.<br>곧은 선(변)이 3개
             있고,<br>뾰족한 곳(꼭짓점)도 3개 있어!</p>
         </div>
       </div>
@@ -719,7 +762,7 @@
       <div class="record-box" style="min-height: 400px; justify-content: center;" id="quiz-box">
         <div id="quiz-content" style="width: 100%; text-align: center;">
           <div id="quiz-img" style="font-size: 80px; margin-bottom: 20px; animation: bounce 2s infinite;">⏰</div>
-          <h2 id="quiz-q" class="tts-text" style="font-size: 32px; margin-bottom: 30px;">이 시계는 어떤 모양인가요?</h2>
+          <h2 id="quiz-q" class="tts-text" style="font-size: 40px; margin-bottom: 30px;">이 시계는 어떤 모양인가요?</h2>
           <div id="quiz-options" style="display: flex; gap: 20px; justify-content: center;">
             <!-- button options -->
           </div>
@@ -730,7 +773,7 @@
           <div id="quiz-fb-icon" style="font-size: 80px;">🎉</div>
           <h2 id="quiz-fb-title" style="color: var(--primary-color);">찾았다!</h2>
           <p id="quiz-fb-msg"
-            style="font-size: 24px; color: #555; background: #f8f9fa; padding: 20px; border-radius: 15px; width: 100%;">
+            style="font-size: 30px; color: #555; background: #f8f9fa; padding: 20px; border-radius: 15px; width: 100%;">
             뾰족한 곳 없이 일정한 둥근 모양이야.</p>
           <button class="btn" id="btn-quiz-next">다음 문제 ➡️</button>
         </div>
@@ -739,38 +782,89 @@
 
     <!-- Stage 4 (Tangram) -->
     <div id="screen-stage4" class="screen">
-      <h2 class="tts-text" style="margin-bottom: 5px;">모양을 드래그해서 작품을 만들고 설명해 보세요!<br><span
-          style="font-size: 20px; color: #666;">(도형을 <b>클릭</b>해서 선택한 뒤 지우거나 돌려보세요)</span></h2>
-      <div class="tangram-layout" id="tangram-section">
-        <div class="palette">
-          <h3 style="margin: 0; font-size: 18px;">모양 바구니</h3>
-          <div class="shape-item shape-circle" data-type="circle" style="transform: scale(0.65); margin: -12px 0;">
-          </div>
-          <div class="shape-item shape-square" data-type="square" style="transform: scale(0.65); margin: -12px 0;">
-          </div>
-          <div class="shape-item shape-triangle" data-type="triangle" style="transform: scale(0.65); margin: -12px 0;">
-          </div>
-          <p style="font-size:15px; text-align:center; color:#888; margin: 5px 0; font-weight: bold;">눌러서 옆으로<br>끌어오세요
-          </p>
-
-          <div class="tangram-actions">
-            <button class="action-btn" id="btn-delete-shape">🗑️ 지우기</button>
-            <button class="action-btn" id="btn-flip-shape">↪️ 좌우 반전</button>
-            <button class="action-btn" id="btn-rotate-shape">↻ 돌리기</button>
+      <h2 class="tts-text" style="margin-bottom: 5px;">삼각형, 사각형, 원으로 작품을 만들어요!<br><span
+          style="font-size: 26px; color: #666;">(설명은 녹음하거나 키보드로 적어주세요)</span></h2>
+      <div class="tangram-layout" id="tangram-section" style="position: relative;">
+        
+        <!-- Stage 4 Initial Choice Popup -->
+        <div id="stage4-choice-popup" style="display: flex; position: absolute; inset: 0; z-index: 200; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 20px; border-radius: 20px;">
+          <div style="background: white; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 600px; padding: 40px; text-align: center;">
+            <h2 style="font-size: 40px; color: #333; margin-top: 0;">🎨 어떻게 할까요?</h2>
+            <div style="display: flex; gap: 20px; margin-top: 30px;">
+              <button id="btn-choice-draw" style="flex: 1; padding: 30px; font-size: 24px; border: 4px solid var(--primary-color); border-radius: 20px; background: #fff0f0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 15px; font-family: 'Jua', sans-serif;">
+                <span style="font-size: 60px;">🖍️</span>
+                <span style="font-weight: bold; color: var(--primary-color);">직접 그리기</span>
+              </button>
+              <button id="btn-choice-photo" style="flex: 1; padding: 30px; font-size: 24px; border: 4px solid var(--secondary-color); border-radius: 20px; background: #e0f7fa; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 15px; font-family: 'Jua', sans-serif;">
+                <span style="font-size: 60px;">📷</span>
+                <span style="font-weight: bold; color: var(--secondary-color);">사진 찍어 올리기</span>
+              </button>
+            </div>
           </div>
         </div>
-        <div class="canvas-area" id="canvas-area">
+
+        <!-- Shape Tool 3-Step Popup -->
+        <div id="shape-guide-popup" style="display: none; position: absolute; inset: 0; z-index: 200; background: rgba(0,0,0,0.7); align-items: center; justify-content: center; padding: 20px; border-radius: 20px;">
+          <div style="background: white; border-radius: 30px; border: 6px solid #feca57; width: 100%; max-width: 500px; overflow: hidden;">
+            <div style="background: #feca57; padding: 15px 25px; font-size: 24px; font-weight: bold; display: flex; justify-content: space-between;">
+              <span>🔷 도형 사용법</span>
+              <span id="shape-guide-step">1 / 3</span>
+            </div>
+            <div style="padding: 30px; text-align: center; min-height: 250px; display: flex; flex-direction: column; justify-content: center;">
+              <div id="shape-guide-1">
+                <div style="font-size: 60px; margin-bottom: 20px;">🖼️</div>
+                <div style="font-size: 28px; font-weight: bold; color: #333; line-height: 1.5;">
+                  1️⃣ 도화지를 <span style="color: #ff6b6b;">클릭</span>하면<br>도형이 콕! 찍혀요
+                </div>
+              </div>
+              <div id="shape-guide-2" style="display: none;">
+                <div style="font-size: 60px; margin-bottom: 20px;">🖱️</div>
+                <div style="font-size: 24px; font-weight: bold; color: #333; line-height: 1.5;">
+                  2️⃣ 찍힌 도형을 <span style="background: #e0f7fa; padding: 5px 10px; border-radius: 10px;">다시 누르면</span><br>크기 조절과 회전이 가능해요!
+                </div>
+              </div>
+              <div id="shape-guide-3" style="display: none;">
+                <div style="font-size: 60px; margin-bottom: 20px;">🧹</div>
+                <div style="font-size: 24px; font-weight: bold; color: #333; line-height: 1.5;">
+                  3️⃣ <span style="background: #ffeaa7; padding: 5px 10px; border-radius: 10px;">🧹 지우개</span> 를 누르고<br>도형을 클릭하면 삭제돼요!
+                </div>
+              </div>
+            </div>
+            <div style="padding: 20px; display: flex; gap: 10px; background: #f8f9fa;">
+              <button id="btn-guide-prev" class="btn" style="flex: 1; font-size: 20px; padding: 10px; background: #ccc; display: none; color: #333;">← 이전</button>
+              <button id="btn-guide-next" class="btn" style="flex: 1; font-size: 20px; padding: 10px;">다음 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="palette" id="tangram-palette" style="padding-top: 5px;">
+          <h3 style="margin: 0; font-size: 18px; margin-bottom: 5px;">도구 모음</h3>
+          <div class="shape-btn" data-tool="circle" style="margin: -10px 0;">
+            <div class="shape-circle" style="transform: scale(0.65);"></div>
+          </div>
+          <div class="shape-btn" data-tool="square" style="margin: -10px 0;">
+            <div class="shape-square" style="transform: scale(0.65);"></div>
+          </div>
+          <div class="shape-btn" data-tool="triangle" style="margin: -10px 0;">
+            <div class="shape-triangle" style="transform: scale(0.65);"></div>
+          </div>
+          <hr style="width: 100%; border: 1px dashed #ccc; margin: 5px 0;">
+          <button class="action-btn tool-btn" data-tool="eraser" style="width:100%; font-size: 20px; padding: 10px;">🧹 지우개</button>
+          <button class="action-btn" id="btn-upload-photo" style="width:100%; font-size: 20px; padding: 10px; margin-top: 5px;">📷 사진 올리기</button>
+          <input type="file" id="file-photo" accept="image/*" style="display:none;">
+        </div>
+        <div class="canvas-area" id="canvas-area" style="touch-action: none;">
           <!-- Cloned shapes go here -->
         </div>
       </div>
 
       <div class="tangram-bottom" style="margin-top: 5px;">
-        <input type="text" id="artwork-title" placeholder="작품의 이름을 직접 지어주세요!" style="padding: 8px; font-size: 18px;">
+        <input type="text" id="artwork-title" placeholder="작품의 이름을 직접 지어주세요!" style="flex:1; padding: 8px; font-size: 18px; border-radius: 10px; border: 2px solid #ccc;">
         <button class="mic-btn" id="mic-stage4" style="padding: 8px 16px; font-size: 18px;">🔴 녹음 시작</button>
         <button class="btn" id="next-stage4" style="display:none; padding: 8px 16px; font-size: 18px;">다음 ➡️</button>
       </div>
       <textarea class="stt-text" id="stt-stage4" placeholder="작품에 대한 설명을 키보드로 입력하거나 녹음하세요..."
-        style="margin-top:5px; height:60px; padding: 10px; font-size: 18px;"></textarea>
+        style="margin-top:5px; height:60px; padding: 10px; font-size: 18px; width: 100%; box-sizing: border-box;"></textarea>
     </div>
 
     <!-- Stage 5 -->
@@ -1342,171 +1436,260 @@
       });
     }
 
-    // --- Drag and Drop Tangram (Stage 4) ---
+    // --- Tangram & Drawing Logic (Stage 4) ---
     const canvasArea = document.getElementById('canvas-area');
-    const shapeItems = document.querySelectorAll('.shape-item');
+    const shapeBtns = document.querySelectorAll('.shape-btn');
+    const toolBtns = document.querySelectorAll('.tool-btn');
+    
+    let currentTool = 'select'; // 'select', 'circle', 'square', 'triangle', 'eraser'
+    let shapeGuideShown = false;
+    let guideStep = 1;
 
+    // Popups
+    const choicePopup = document.getElementById('stage4-choice-popup');
+    const guidePopup = document.getElementById('shape-guide-popup');
+
+    // UI Tools
+    function setActiveTool(tool) {
+      currentTool = tool;
+      document.querySelectorAll('.shape-btn, .tool-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.querySelector(`[data-tool="${tool}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      if (['circle', 'square', 'triangle'].includes(tool) && !shapeGuideShown) {
+        shapeGuideShown = true;
+        guideStep = 1;
+        updateGuidePopup();
+        guidePopup.style.display = 'flex';
+      }
+
+      // Deselect all shapes if not select tool
+      if (currentTool !== 'select') {
+        document.querySelectorAll('.clone-item').forEach(c => c.classList.remove('selected'));
+        selectedEl = null;
+      }
+    }
+
+    document.querySelectorAll('.shape-btn, .tool-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        setActiveTool(e.currentTarget.dataset.tool);
+      });
+    });
+
+    document.getElementById('btn-choice-draw').addEventListener('click', () => {
+      choicePopup.style.display = 'none';
+    });
+
+    const filePhoto = document.getElementById('file-photo');
+    document.getElementById('btn-choice-photo').addEventListener('click', () => {
+      choicePopup.style.display = 'none';
+      filePhoto.click();
+    });
+    document.getElementById('btn-upload-photo').addEventListener('click', () => {
+      filePhoto.click();
+    });
+
+    filePhoto.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          canvasArea.style.backgroundImage = `url(${event.target.result})`;
+          canvasArea.style.backgroundSize = 'contain';
+          canvasArea.style.backgroundPosition = 'center';
+          canvasArea.style.backgroundRepeat = 'no-repeat';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Guide Popup Logic
+    function updateGuidePopup() {
+      document.getElementById('shape-guide-1').style.display = guideStep === 1 ? 'block' : 'none';
+      document.getElementById('shape-guide-2').style.display = guideStep === 2 ? 'block' : 'none';
+      document.getElementById('shape-guide-3').style.display = guideStep === 3 ? 'block' : 'none';
+      document.getElementById('shape-guide-step').innerText = `${guideStep} / 3`;
+      document.getElementById('btn-guide-prev').style.display = guideStep > 1 ? 'block' : 'none';
+      document.getElementById('btn-guide-next').innerText = guideStep === 3 ? '시작하기 🚀' : '다음 →';
+    }
+
+    document.getElementById('btn-guide-prev').addEventListener('click', () => {
+      if (guideStep > 1) { guideStep--; updateGuidePopup(); }
+    });
+    document.getElementById('btn-guide-next').addEventListener('click', () => {
+      if (guideStep < 3) { guideStep++; updateGuidePopup(); }
+      else { guidePopup.style.display = 'none'; }
+    });
+
+    // Canvas Interaction
     let isDragging = false;
     let dragEl = null;
     let selectedEl = null;
     let offsetX = 0, offsetY = 0;
 
-    // For rotation handle
     let isRotating = false;
     let rotateEl = null;
     let startAngle = 0;
     let initialRotation = 0;
 
-    shapeItems.forEach(item => {
-      item.addEventListener('pointerdown', (e) => {
-        isDragging = true;
-        dragEl = item.cloneNode(true);
-        dragEl.classList.remove('shape-item');
-        dragEl.classList.add('clone-item');
-        dragEl.dataset.rotation = 0;
-        dragEl.dataset.scaleX = 1;
+    let isResizing = false;
+    let resizeEl = null;
+    let resizeStartDist = 0;
+    let resizeStartScale = 1;
 
-        // Add rotation handle
-        const handle = document.createElement('div');
-        handle.className = 'rotate-handle';
-        dragEl.appendChild(handle);
-
-        const canvasRect = canvasArea.getBoundingClientRect();
-        let itemW = item.offsetWidth;
-        let itemH = item.offsetHeight;
-
-        const startX = e.clientX - canvasRect.left - (itemW / 2);
-        const startY = e.clientY - canvasRect.top - (itemH / 2);
-
-        dragEl.style.left = startX + 'px';
-        dragEl.style.top = startY + 'px';
-        canvasArea.appendChild(dragEl);
-
-        offsetX = itemW / 2;
-        offsetY = itemH / 2;
-
-        // Select it
-        document.querySelectorAll('.clone-item').forEach(c => {
-          c.style.zIndex = 1;
-          c.classList.remove('selected');
-        });
-        dragEl.style.zIndex = 100;
-        dragEl.classList.add('selected');
-        selectedEl = dragEl;
-
-        setupDrag(dragEl);
-        setupRotate(handle, dragEl);
-        e.stopPropagation();
-      });
-    });
-
-    function setupDrag(el) {
-      el.addEventListener('pointerdown', e => {
-        if (e.target.classList.contains('rotate-handle')) return; // handled by setupRotate
-
-        isDragging = true;
-        dragEl = el;
-        const rect = el.getBoundingClientRect();
-
-        let elW = el.offsetWidth;
-        let elH = el.offsetHeight;
-
-        offsetX = e.clientX - rect.left;
-        offsetY = e.clientY - rect.top;
-
-        document.querySelectorAll('.clone-item').forEach(c => {
-          c.style.zIndex = 1;
-          c.classList.remove('selected');
-        });
-        el.style.zIndex = 100;
-        el.classList.add('selected');
-        selectedEl = el;
-
-        e.stopPropagation();
-      });
+    function getCenter(el) {
+        const rect = canvasArea.getBoundingClientRect();
+        const left = parseFloat(el.style.left || 0);
+        const top = parseFloat(el.style.top || 0);
+        return {
+            x: rect.left + left + el.offsetWidth / 2,
+            y: rect.top + top + el.offsetHeight / 2
+        };
     }
 
-    function setupRotate(handle, el) {
-      handle.addEventListener('pointerdown', e => {
-        isRotating = true;
-        rotateEl = el;
-        const rect = el.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        startAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * (180 / Math.PI);
-        initialRotation = parseFloat(el.dataset.rotation || 0);
-        e.stopPropagation();
-      });
-    }
+    canvasArea.addEventListener('pointerdown', (e) => {
+      if (e.target.classList.contains('rotate-handle') || e.target.classList.contains('resize-handle')) return;
+      if (e.target.closest('.clone-item')) return; // handled by shape events
 
-    // Tangram Actions
-    document.getElementById('btn-delete-shape').addEventListener('click', () => {
-      if (selectedEl) {
-        selectedEl.remove();
+      if (['circle', 'square', 'triangle'].includes(currentTool)) {
+        addShape(currentTool, e);
+      } else if (currentTool === 'select') {
+        document.querySelectorAll('.clone-item').forEach(c => c.classList.remove('selected'));
         selectedEl = null;
       }
     });
 
-    document.getElementById('btn-flip-shape').addEventListener('click', () => {
-      if (selectedEl) {
-        let currentScale = parseInt(selectedEl.dataset.scaleX || 1);
-        currentScale = currentScale * -1;
-        selectedEl.dataset.scaleX = currentScale;
-        applyTransform(selectedEl);
-      }
-    });
+    function addShape(type, e) {
+      const el = document.createElement('div');
+      el.className = `clone-item shape-${type}`;
+      el.dataset.rotation = 0;
+      el.dataset.scaleX = 1;
+      el.dataset.scale = 1;
+      
+      const handle = document.createElement('div');
+      handle.className = 'rotate-handle';
+      el.appendChild(handle);
 
-    document.getElementById('btn-rotate-shape').addEventListener('click', () => {
-      if (selectedEl) {
-        let currentRot = parseInt(selectedEl.dataset.rotation || 0);
-        currentRot = (currentRot + 45) % 360;
-        selectedEl.dataset.rotation = currentRot;
-        applyTransform(selectedEl);
-      }
-    });
+      const resizeHandle = document.createElement('div');
+      resizeHandle.className = 'resize-handle';
+      el.appendChild(resizeHandle);
+
+      const canvasRect = canvasArea.getBoundingClientRect();
+      const w = 80, h = 80;
+      
+      const startX = e.clientX - canvasRect.left - w / 2;
+      const startY = e.clientY - canvasRect.top - h / 2;
+      
+      el.style.left = startX + 'px';
+      el.style.top = startY + 'px';
+      
+      setupShapeEvents(el, handle, resizeHandle);
+      canvasArea.appendChild(el);
+      
+      setActiveTool('select');
+      selectShape(el);
+    }
+
+    function selectShape(el) {
+      document.querySelectorAll('.clone-item').forEach(c => {
+        c.style.zIndex = 1;
+        c.classList.remove('selected');
+      });
+      el.style.zIndex = 100;
+      el.classList.add('selected');
+      selectedEl = el;
+    }
+
+    function setupShapeEvents(el, rotHandle, resHandle) {
+      el.addEventListener('pointerdown', e => {
+        if (e.target === rotHandle || e.target === resHandle) return;
+        
+        if (currentTool === 'eraser') {
+          el.remove();
+          if (selectedEl === el) selectedEl = null;
+          return;
+        }
+
+        if (currentTool !== 'select') {
+          setActiveTool('select');
+        }
+        
+        isDragging = true;
+        dragEl = el;
+        const canvasRect = canvasArea.getBoundingClientRect();
+        const left = parseFloat(el.style.left || 0);
+        const top = parseFloat(el.style.top || 0);
+        
+        offsetX = e.clientX - canvasRect.left - left;
+        offsetY = e.clientY - canvasRect.top - top;
+        
+        selectShape(el);
+        e.stopPropagation();
+      });
+
+      rotHandle.addEventListener('pointerdown', e => {
+        if (currentTool !== 'select') return;
+        isRotating = true;
+        rotateEl = el;
+        const center = getCenter(el);
+        startAngle = Math.atan2(e.clientY - center.y, e.clientX - center.x) * (180 / Math.PI);
+        initialRotation = parseFloat(el.dataset.rotation || 0);
+        e.stopPropagation();
+      });
+
+      resHandle.addEventListener('pointerdown', e => {
+        if (currentTool !== 'select') return;
+        isResizing = true;
+        resizeEl = el;
+        const center = getCenter(el);
+        resizeStartDist = Math.hypot(e.clientX - center.x, e.clientY - center.y);
+        resizeStartScale = parseFloat(el.dataset.scale || 1);
+        e.stopPropagation();
+      });
+    }
 
     function applyTransform(el) {
-      const rot    = parseFloat(el.dataset.rotation || 0);
-      const scaleX = parseFloat(el.dataset.scaleX   || 1);
-      el.style.transform = `rotate(${rot}deg) scaleX(${scaleX})`;
+      const rot = parseFloat(el.dataset.rotation || 0);
+      const scaleX = parseFloat(el.dataset.scaleX || 1);
+      const scale = parseFloat(el.dataset.scale || 1);
+      el.style.transform = `rotate(${rot}deg) scaleX(${scaleX}) scale(${scale})`;
       el.style.transformOrigin = 'center center';
     }
 
-    canvasArea.addEventListener('pointerdown', () => {
-      document.querySelectorAll('.clone-item').forEach(c => c.classList.remove('selected'));
-      selectedEl = null;
-    });
-
     document.addEventListener('pointermove', e => {
       if (isRotating && rotateEl) {
-        const rect = rotateEl.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        const currentAngle = Math.atan2(e.clientY - centerY, e.clientX - centerX) * (180 / Math.PI);
+        const center = getCenter(rotateEl);
+        const currentAngle = Math.atan2(e.clientY - center.y, e.clientX - center.x) * (180 / Math.PI);
         const rotationDiff = currentAngle - startAngle;
-        const newRotation = initialRotation + rotationDiff;
-        rotateEl.dataset.rotation = newRotation;
+        rotateEl.dataset.rotation = initialRotation + rotationDiff;
         applyTransform(rotateEl);
         return;
       }
 
-      if (!isDragging || !dragEl) return;
-      const canvasRect = canvasArea.getBoundingClientRect();
-      let x = e.clientX - canvasRect.left - offsetX;
-      let y = e.clientY - canvasRect.top - offsetY;
-      dragEl.style.left = x + 'px';
-      dragEl.style.top = y + 'px';
+      if (isResizing && resizeEl) {
+        const center = getCenter(resizeEl);
+        const currentDist = Math.hypot(e.clientX - center.x, e.clientY - center.y);
+        if (resizeStartDist > 0) {
+          const newScale = resizeStartScale * (currentDist / resizeStartDist);
+          resizeEl.dataset.scale = Math.max(0.3, Math.min(4.0, newScale));
+          applyTransform(resizeEl);
+        }
+        return;
+      }
+
+      if (isDragging && dragEl) {
+        const canvasRect = canvasArea.getBoundingClientRect();
+        let x = e.clientX - canvasRect.left - offsetX;
+        let y = e.clientY - canvasRect.top - offsetY;
+        dragEl.style.left = x + 'px';
+        dragEl.style.top = y + 'px';
+      }
     });
 
     document.addEventListener('pointerup', () => {
-      if (isDragging && dragEl) {
-        isDragging = false;
-        dragEl = null;
-      }
-      if (isRotating) {
-        isRotating = false;
-        rotateEl = null;
-      }
+      isDragging = false; dragEl = null;
+      isRotating = false; rotateEl = null;
+      isResizing = false; resizeEl = null;
     });
 
     // --- Submit Logic (Google Apps Script 연동) ---
